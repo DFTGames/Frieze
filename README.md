@@ -18,7 +18,7 @@ What it is planned to do:
 
 ## Roadmap
 
-The roadmap lives on the [Gesso Frieze roadmap board](https://github.com/orgs/DFTGames/projects), in four columns: **Now**, **Next**, **Later** and **Done**.
+The roadmap lives on the [Gesso Frieze roadmap board](https://github.com/orgs/DFTGames/projects/4/views/2), in four columns: **Now**, **Next**, **Later** and **Done**.
 
 ### Engines
 
@@ -26,6 +26,8 @@ Gesso Frieze is planned for Unreal Engine first, with versions for Unity and God
 
 - `Unreal Engine`, `Unity`, `Godot`: planned for that version, or, on a done item, shipped in it.
 - `Shared`: a planned feature meant for every version. Done items carry only the engine they shipped in.
+
+The board has a view per engine, each also showing the planned shared items: [Unreal Engine](https://github.com/orgs/DFTGames/projects/4/views/3), [Unity](https://github.com/orgs/DFTGames/projects/4/views/4) and [Godot](https://github.com/orgs/DFTGames/projects/4/views/5).
 
 ### Vote on what comes next
 
