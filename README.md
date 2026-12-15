@@ -1,14 +1,14 @@
 # Gesso Frieze
 
-Gesso Frieze is a planned Unreal Engine editor plugin for trim sheets: define a trim sheet once, then map Static Mesh faces onto it inside the Unreal Editor, with no round trip to Blender or Max.
+Gesso Frieze is an Unreal Engine editor plugin for trim sheets: define a trim sheet once, then map Static Mesh faces onto it inside the Unreal Editor, with no round trip to Blender or Max.
 
 This repository holds Gesso Frieze's public roadmap and discussions. It does not hold the plugin's source code.
 
 ## Status
 
-Gesso Frieze is **in planning**: there is no build yet, and the plan below may change. Work on the Unreal Engine version starts after Gesso, its sister plugin for painting textures in the editor, ships.
+Gesso Frieze is **in development**: the Unreal Engine version is being built now, and the first release will follow after Gesso, its sister plugin for painting textures in the editor, ships. The plan may still change.
 
-What it is planned to do:
+What it will do:
 
 - A trim sheet asset: the sheet's textures, named regions (strips, tiles, bevel strips, atlas cells) and real-world scale, laid out in its own editor.
 - Map selected faces to a region in a few clicks, with correct texel density and no stretching along quad strips.
