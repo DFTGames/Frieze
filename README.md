@@ -8,7 +8,7 @@ This repository holds Gesso Frieze's public roadmap and discussions. It does not
 
 Gesso Frieze is **in development**: the first Unreal Engine version is being built now, and the first release will follow after Gesso, its sister plugin for painting textures in the editor, ships. The plan may still change.
 
-The sheet asset, sheet editor, Map Strip, Map Tile, fit controls, generated materials, Reapply, Nanite support and undo are implemented. Work is under way on bevels, pipes, atlas cells, richer selection, overlays, overflow policies, assisted region detection and layout interchange.
+The sheet asset and sheet editor, Strip/Tile/Bevel Strip/Atlas Cell mapping, pipes, fit controls, eyedropper, selection tools, viewport overlays, overflow policies, assisted region detection, layout JSON interchange, generated materials, Reapply, Nanite support and undo are implemented. Interactive manual checks remain to be run.
 
 What it will do:
 
