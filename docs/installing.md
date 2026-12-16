@@ -50,4 +50,4 @@ Mapping writes to the Static Mesh asset, so every actor that uses that mesh sees
 
 To stop using Frieze in a project, untick **Gesso Frieze** in **Edit > Plugins** and restart the editor. Keep the plugin installed while your project uses generated material instances, because they reference the plugin's parent materials.
 
-Mapping records stay on the Static Mesh assets as editor data, but they can only be viewed or reapplied with Frieze enabled. Re-enable the plugin to use them again. Generated material instances can be deleted like any other asset if you no longer need them.
+Mapping records are plugin-defined editor asset user data. Keep Gesso Frieze enabled while mapped meshes are in use: with the plugin disabled or removed, the record type is unavailable, and reloading and resaving a mapped mesh in that state can drop its records. Back up mapped mesh assets, or test on a copy, before disabling or removing the plugin. Generated material instances can be deleted like any other asset if you no longer need them.

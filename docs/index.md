@@ -21,7 +21,7 @@ Gesso Frieze is made for Unreal Engine today. Versions for Unity and Godot are p
 
 - A Frieze Sheet asset with textures, resolution, world height, grid and named regions: Strip, Tile, Bevel Strip and Atlas Cell.
 - A sheet editor with a zoomable canvas, grid and neighbour-edge snapping, padding halos, region warnings, JSON layout export and import, and assisted region detection from a height or normal texture.
-- Mapping in a viewport editor mode: Map Strip, Map Tile, Map Bevel, Map Pipe, Map Atlas Cell and an Eyedropper, with live preview and one undo transaction per commit.
+- Mapping in a viewport editor mode: Map Strip, Map Tile, Map Bevel, Map Pipe, Map Atlas and an Eyedropper, with live preview and one undo transaction per commit.
 - Selection tools: click, quad loop near an edge, grow and shrink by angle, polygroup and material slot selection, edge selection and paint select.
 - Fit controls: fit modes, offset, scale, rotation, flips, nudge, mirror, random offset and a live texel-density readout.
 - Viewport overlays for checker, density, stretch and region colours, plus generated sheet materials and Reapply across saved mappings.

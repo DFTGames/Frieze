@@ -16,7 +16,7 @@ What it will do:
 - Map selected faces to a region in a few clicks, with correct texel density and no stretching along quad strips.
 - Change the sheet's layout later and have every mapped mesh follow, because meshes remember regions, not raw UVs.
 - Work on Nanite meshes, with full undo.
-- Work with Gesso when both are installed, and on its own when not.
+- Work on its own today, with Gesso integration planned for a later phase.
 
 ## Manual
 

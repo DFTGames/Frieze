@@ -5,15 +5,15 @@ nav_order: 4
 
 # Frieze sheets and the sheet editor
 
-A Frieze Sheet is a `UFriezeSheet` asset that holds the trim sheet's texture set, scale, grid and named regions. The **FriezeSheetEditor** tab edits the sheet and keeps its generated materials in step.
+A Frieze Sheet is an Unreal Engine asset that holds the trim sheet's texture set, scale, grid and named regions. The sheet editor edits the sheet and keeps its generated materials in step.
 
 ## Creating and opening a sheet
 
 Use the Content Browser asset action **Misc > Frieze Sheet** to create a sheet, or double-click an existing sheet asset. The editor has:
 
-- **Sheet details** at the top: resolution, world height, grid, the six texture pickers, `Source material`, layout JSON buttons and generated-material errors.
-- The **Regions** list and **canvas** in the middle: the region list and the visual layout over the selected texture channel.
-- **Region details** below: every field of the selected region, px/cm readouts and validation warnings.
+- The **Regions** list on the left: the ordered regions, add, duplicate, delete and reorder buttons, and detection controls.
+- The **canvas** in the centre: the visual layout over the selected texture channel, channel buttons and drawing tools.
+- The **Details** panel on the right: **Sheet details** (resolution, world height, grid, six texture pickers, **Source material**, layout JSON buttons and generated-material errors) above **Region details** (every field of the selected region, px/cm readouts and validation warnings).
 
 ## Sheet details
 
@@ -25,7 +25,7 @@ Use the Content Browser asset action **Misc > Frieze Sheet** to create a sheet, 
 | Base colour, Normal, ORM, Height, Emissive, Opacity | The texture set sampled by the generated sheet material. |
 | Source material | A material asset picker stored on the sheet for a later phase; generated materials use the explicit texture pickers. |
 
-Resolution width/height and world height are layout changes: they bump the sheet `Version` and update generated materials. Grid, texture and Source material edits do not bump `Version`; texture edits update existing generated materials without a version change. Saving the sheet also generates or updates the materials.
+Resolution width/height and world height are layout changes: they bump the sheet version and update generated materials. Grid, texture and Source material edits do not bump the sheet version; texture edits update existing generated materials without a version change. Saving the sheet also generates or updates the materials.
 
 If a generated material name is already used by an unrelated asset, Frieze refuses to overwrite it. The error appears inline in **Sheet details** after a field edit and in the Output Log for save or property updates.
 
@@ -43,7 +43,7 @@ The canvas shows the selected texture channel or a four-way **All** view. Use th
 
 ## Regions list and details
 
-The Regions list is ordered. Use **+ Strip**, **+ Tile**, **+ Bevel Strip** and **+ Atlas Cell** to add regions; **Duplicate**, **Delete** and **Up/Down** reorder or remove them. Ctrl-click toggles individual regions, and Shift-click selects a range. Delete and duplicate act on the whole selection in one undo transaction.
+The Regions list is ordered. Use **+ Strip**, **+ Tile**, **+ Bevel Strip** and **+ Atlas Cell** to add regions. **Duplicate**, **Delete**, **Up** and **Down** are separate buttons: Ctrl-click toggles individual regions, Shift-click selects a range, Delete removes all selected regions in one undo transaction, and Duplicate copies the primary selected region. Up and Down move the primary selected region.
 
 **Region details** edits the selected region:
 
@@ -51,14 +51,14 @@ The Regions list is ordered. Use **+ Strip**, **+ Tile**, **+ Bevel Strip** and 
 - **Tiling axis** (U, V or None, depending on the type).
 - **X**, **Y**, **Width** and **Height** in pixels.
 - **Padding** in pixels; the **World height override** toggle and **World height**.
-- **Orientation**, **Tags** and **Profile** (`None`, `Flat`, `Bevel`, `Rounded`, `Inset`).
+- **Orientation** (Any, Horizontal or Vertical), **Tags** (comma-separated labels) and **Profile** (None, Flat, Bevel, Rounded or Inset). These are stored with the layout and exported in JSON for cataloguing and later rules; they do not change the current mapping.
 
-The panel shows the region's px/cm (and px/m where applicable) readouts and warnings. Layout edits bump `Version`; padding, name, tags, orientation, profile and an inactive stored height do not.
+The panel shows the region's px/cm (and px/m where applicable) readouts and warnings. Layout edits bump the sheet version; padding, name, tags, orientation, profile and an inactive stored height do not.
 
 | Region type | Tiles along | Use |
 |---|---|---|
 | Strip | U or V | Planks, mouldings, panel seams. Must span the full sheet along its tiling axis. |
-| Tile | Both axes | Large flat surfaces. |
+| Tile | U or V (Map Tile wraps or fits in both sheet directions) | Large flat surfaces. |
 | Bevel Strip | U or V, centred | Chamfer edges and worn corners. Uses the Strip spanning rule and draws centred across the non-tiling extent. |
 | Atlas Cell | None | Vents, signs, bolts, unique panels. Fit stays inside the cell; it never overflows. |
 | Overlay | None | Reserved for a later UV-channel overlay phase; uses tiling axis None. |
@@ -67,7 +67,7 @@ The panel shows the region's px/cm (and px/m where applicable) readouts and warn
 
 **Export layout JSON** and **Import layout JSON** in **Sheet details** open file dialogs. The exported file is compact deterministic JSON (`frieze.sheet` schema version 1) holding the sheet id, resolution, world height, grid and regions. Inline messages report success or the validation error.
 
-Importing validates the whole file and leaves the sheet unchanged on failure; on success the layout replaces the sheet's current regions and bumps `Version` in one undo transaction. An import from another sheet adopts that file's `SheetId`: existing mapping records tied to this asset's old id no longer match on Reapply until those faces are mapped again. A same-asset round-trip keeps the id. Undo restores the previous layout and id.
+Importing validates the whole file and leaves the sheet unchanged on failure; on success the layout replaces the sheet's current regions and bumps the sheet version in one undo transaction. An import from another sheet adopts that file's sheet id: existing mapping records tied to this asset's old id no longer match on Reapply until those faces are mapped again. A same-asset round-trip keeps the id. Undo restores the previous layout and id.
 
 ## Assisted region detection
 
@@ -77,6 +77,6 @@ Use **Accept** for the selected proposal, **Accept All** for every valid proposa
 
 ## Generated materials
 
-Saving or editing a sheet generates `MI_<SheetName>` (UV channel 0) beside the sheet and `MI_<SheetName>_UV<n>` for other UV channels when first needed. Their parent is `M_FriezeSheet_Substrate` when `r.Substrate` is on, and `M_FriezeSheet` otherwise or on UE 5.8. The instances map the six sheet textures plus `UVChannel`, `Tint`, `RoughnessScale` and `NormalStrength`.
+Saving or editing a sheet generates `MI_<SheetName>` and channel variants beside the sheet, and updates them as the layout and textures change. See [Materials and overlays](materials-and-overlays.html#generated-materials) for the parents, parameters and name-collision behaviour.
 
-![The Frieze sheet editor with regions, canvas and details visible](images/sheets-and-editor-regions.png)
+![The Frieze sheet editor with the Regions list on the left, canvas and channel tools in the centre, and Sheet details above Region details on the right](images/sheets-and-editor-regions.png)

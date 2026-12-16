@@ -15,9 +15,9 @@ This chapter takes you from a placed Static Mesh and a texture set to a committe
 
 ## 1. Create a Frieze Sheet
 
-In the Content Browser, right-click in the folder where you want the sheet and choose **Misc > Frieze Sheet**. Name the asset and open it. The **FriezeSheetEditor** tab opens with three areas: the sheet details, the regions list and canvas, and the region details.
+In the Content Browser, right-click in the folder where you want the sheet and choose **Misc > Frieze Sheet**. Name the asset and open it. The sheet editor opens with the Regions list on the left, the canvas in the centre, and Sheet details above Region details on the right.
 
-In **Sheet details**, set the resolution width and height, the world height in centimetres and the grid in pixels. The world height sets the sheet's target texel density; regions can override it individually. Pick a texture for each channel you use (Base colour, Normal, ORM, Height, Emissive, Opacity). The Source material picker is stored on the sheet for a later phase; generated materials use the explicit texture pickers.
+In **Sheet details**, set the resolution width and height, the world height in centimetres and the grid in pixels. The world height sets the sheet's target texel density; regions can override it individually. Pick a texture for each channel you use (Base colour, Normal, ORM, Height, Emissive, Opacity).
 
 Save the sheet. Frieze generates `MI_<SheetName>` beside the sheet.
 
@@ -29,7 +29,7 @@ Select the region and adjust its fields in **Region details**: name, type, tilin
 
 ## 3. Enter Frieze mode and pick the sheet
 
-Select the Static Mesh actor in the level. Click the **Frieze** button in the Level Editor toolbar, or choose **Frieze** from the Level Editor mode selector. The Frieze mode panel opens.
+Select the Static Mesh actor in the level. Click the **Frieze** button in the Level Editor toolbar, or choose **Frieze Mode** from the Level Editor mode selector. The Frieze mode panel opens.
 
 In the panel's **Sheet** picker, choose the sheet you created. Its regions appear in the region palette. Select the region you want in the palette or with the `[` and `]` shortcuts.
 
@@ -45,7 +45,7 @@ Adjust the fit in the panel or with shortcuts: fit mode, offset, scale, **Rotate
 
 Press **Enter** to commit. The commit writes UVs, material slot and mapping record in one undo transaction. Press **Esc** to cancel without changing the asset.
 
-![Frieze mode with a sheet selected and a live mapping preview on the mesh](images/getting-started-first-mapping.png)
+![Frieze mode with a sheet selected and a live mapping preview: the selected ring faces show the checker texture, and the panel shows the region palette, Fit controls and density readout](images/getting-started-first-mapping.png)
 
 ## 6. See the mapped result and undo
 
