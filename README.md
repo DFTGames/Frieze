@@ -6,7 +6,9 @@ This repository holds Gesso Frieze's public roadmap and discussions. It does not
 
 ## Status
 
-Gesso Frieze is **in development**: the Unreal Engine version is being built now, and the first release will follow after Gesso, its sister plugin for painting textures in the editor, ships. The plan may still change.
+Gesso Frieze is **in development**: the first Unreal Engine version is being built now, and the first release will follow after Gesso, its sister plugin for painting textures in the editor, ships. The plan may still change.
+
+The sheet asset, sheet editor, Map Strip, Map Tile, fit controls, generated materials, Reapply, Nanite support and undo are implemented. Work is under way on bevels, pipes, atlas cells, richer selection, overlays, overflow policies, assisted region detection and layout interchange.
 
 What it will do:
 
