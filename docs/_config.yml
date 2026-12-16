@@ -1,0 +1,22 @@
+title: Frieze manual
+description: The user manual for Gesso Frieze, an Unreal Engine editor plugin for building trim sheets and mapping Static Mesh faces onto them.
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+plugins:
+  - jekyll-remote-theme
+baseurl: "/Frieze"
+url: "https://dftgames.github.io"
+
+search_enabled: true
+heading_anchors: true
+
+aux_links:
+  "Frieze on GitHub":
+    - "https://github.com/DFTGames/Frieze"
+  "Roadmap":
+    - "https://github.com/orgs/DFTGames/projects/4/views/2"
+aux_links_new_tab: true
+
+back_to_top: true
+back_to_top_text: "Back to top"
+
+footer_content: "Gesso Frieze is made by DFT Games Studios."

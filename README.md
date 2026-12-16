@@ -18,6 +18,10 @@ What it will do:
 - Work on Nanite meshes, with full undo.
 - Work with Gesso when both are installed, and on its own when not.
 
+## Manual
+
+The [Frieze manual](https://dftgames.github.io/Frieze/) covers installing, building a sheet, mapping faces, materials and overlays, Reapply, and known limits.
+
 ## Roadmap
 
 The roadmap lives on the [Gesso Frieze roadmap board](https://github.com/orgs/DFTGames/projects/4/views/2), in four columns: **Now**, **Next**, **Later** and **Done**.
