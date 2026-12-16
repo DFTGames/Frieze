@@ -47,6 +47,9 @@ The Fit section adjusts the live preview and is stored in the committed record:
   - **Fixed texel density**: maps at the region's texel density (the sheet's world height, or the region's world-height override); a run too wide for the region is handled by the Overflow Policy.
   - **Stretch to region**: stretches the mapping to fill the region rectangle, allowing distortion.
   - **Keep aspect**: fits the mapping inside the region at one uniform scale, preserving proportions and centring it.
+
+  On Tile regions, **Fit strip height** and **Fixed texel density** map at sheet density and wrap on both axes; **Stretch to region** and **Keep aspect** fit the projected bounds inside the tile.
+
 - **Offset (px)** slider and **Scale** spin box.
 - **Rotate 90 degrees**, **Flip U** and **Flip V**.
 - **Nudge -** and **Nudge +** move the offset by the sheet's **Grid** setting.
@@ -72,9 +75,9 @@ The shortcuts are rebindable in Editor Preferences under **Frieze Editor Mode**.
 
 In **Project Settings > Frieze**, **Overflow Policy** controls what happens when a fixed-density mapping would extend outside a non-tiling region:
 
-- **Warn and refuse** (the default): refuses the mapping or preview with a message and changes nothing.
+- **Warn And Refuse** (the default): refuses the mapping or preview with a message and changes nothing.
 - **Clamp**: scales the overflow into the region and reports a clamped warning; UVs stay inside the region.
-- **Split at seam**: splits a pipe circumference into chunks that fit; for Strip, Tile and Bevel mappings, or when no chunk fits, it falls back to Clamp with a warning.
+- **Split At Seam**: splits a pipe circumference into chunks that fit; for Strip, Tile and Bevel mappings, or when no chunk fits, it falls back to Clamp with a warning.
 
 The policy is read when mapping, previewing and reapplying. It is not stored on mapping records, so Reapply uses the current project policy and can refuse records mapped under another policy.
 
