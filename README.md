@@ -6,9 +6,9 @@ This repository holds Gesso Frieze's public roadmap and discussions. It does not
 
 ## Status
 
-Gesso Frieze is **in development**: the first Unreal Engine version is being built now, and the first release will follow after Gesso, its sister plugin for painting textures in the editor, ships. The plan may still change.
+Gesso Frieze is **in development**: the first Unreal Engine version is implemented and being prepared for release, which will follow after Gesso, its sister plugin for painting textures in the editor, ships. The plan may still change.
 
-The sheet asset and sheet editor, Strip/Tile/Bevel Strip/Atlas Cell mapping, pipes, fit controls, eyedropper, selection tools, viewport overlays, overflow policies, assisted region detection, layout JSON interchange, generated materials, Reapply, Nanite support and undo are implemented. Interactive manual checks remain to be run.
+The sheet asset and sheet editor, Strip/Tile/Bevel Strip/Atlas Cell mapping, pipes, fit controls, eyedropper, selection tools, viewport overlays, overflow policies, assisted region detection, layout JSON interchange, generated materials, Reapply, Nanite support and undo are implemented, and interactive manual checks on Unreal Engine 5.9 and 5.8 are complete. These items are in the Done column with the Unreal Engine label and are coming in the first release.
 
 What it will do:
 
@@ -26,8 +26,8 @@ The roadmap lives on the [Gesso Frieze roadmap board](https://github.com/orgs/DF
 
 Gesso Frieze is planned for Unreal Engine first, with versions for Unity and Godot to follow. Each roadmap item is tagged with the versions it is for:
 
-- `Unreal Engine`, `Unity`, `Godot`: planned for that version, or, on a done item, shipped in it.
-- `Shared`: a planned feature meant for every version. Done items carry only the engine they shipped in.
+- `Unreal Engine`, `Unity`, `Godot`: planned for that version, or, on a done item, built for it (coming in its first release) or shipped in it.
+- `Shared`: a planned feature meant for every version. Done items carry only the engine they are built for or shipped in.
 
 The board has a view per engine, each also showing the planned shared items: [Unreal Engine](https://github.com/orgs/DFTGames/projects/4/views/3), [Unity](https://github.com/orgs/DFTGames/projects/4/views/4) and [Godot](https://github.com/orgs/DFTGames/projects/4/views/5).
 
